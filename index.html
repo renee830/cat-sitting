@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Titito and Lumi cat sitting</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffefa,#142621);--ink:light-dark(#203d37,#eef3ec);--soft:light-dark(#49615a,#b4c6bd);--line:light-dark(#cfd8cc,#3a544c);--field:light-dark(#fff,#1c332d);--teal:#23594e;--fill:light-dark(#23594e,#a9d8c8);--onfill:light-dark(#fff,#142621);--sage:light-dark(#e1ebdd,#24423a);--peach:light-dark(#f7dcc2,#5a3b25);--red:light-dark(#a92b1d,#ffb1a5);--redbg:light-dark(#fbe0db,#58231c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:32px;margin-bottom:8px}h3{font-size:18px;margin:24px 0 8px}p{margin:0 0 12px;max-width:66ch}
+header{background:var(--teal);color:#fff;padding:24px max(5vw,16px) 0;display:flex;justify-content:space-between;align-items:end;gap:12px;overflow:hidden}
+header div{padding-bottom:24px}header p{margin:8px 0 0}header svg{width:min(42%,300px);flex:none;display:block}
+main{max-width:1240px;margin:auto;padding:28px max(5vw,16px)}
+section[hidden],[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button,.btn{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);padding:8px 16px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:var(--fill);color:var(--onfill);border-color:var(--fill)}
+input:not([type=checkbox],[type=radio]),textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);padding:9px 12px}
+:focus-visible{outline:3px solid #bc7752;outline-offset:2px}a{color:inherit}
+label{font-weight:600}small,.soft{color:var(--soft);font-weight:400;font-size:15px}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:5;padding-bottom:env(safe-area-inset-bottom,0)}
+nav a{min-height:60px;display:grid;place-items:center;text-decoration:none;font-weight:600;font-size:15px}nav a[aria-current]{box-shadow:inset 0 4px var(--fill)}nav a:last-child{color:var(--red)}
+.note{padding:12px 16px;border-radius:10px;background:var(--peach);margin:0 0 16px}.bad{background:var(--redbg)}.ok{background:var(--sage)}.note p:last-child{margin:0}
+.pick{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;text-align:center;margin-bottom:16px}.pick button{padding:0;font-size:22px}.pick h2{font-size:28px;margin:0}
+.two{display:grid;gap:8px 48px}@media(min-width:860px){.two{grid-template-columns:1.2fr 1fr}}
+.step{padding:16px 0;border-top:1px solid var(--line)}.tick{display:flex;gap:12px;align-items:center;min-height:44px;font-size:18px;cursor:pointer}.tick input{width:28px;height:28px;accent-color:var(--fill);flex:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:8px}.row>label{flex:1 1 130px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.seg label{border:1.5px solid var(--line);border-radius:10px;padding:10px;display:flex;gap:8px;align-items:center;min-height:44px}.seg label:has(:checked){background:var(--sage);border-color:var(--fill)}
+.week{display:grid;gap:8px;margin-bottom:24px}.day{display:grid;grid-template-columns:76px 1fr 1fr;gap:8px;align-items:center}.day b small{display:block}.day.now b{text-decoration:underline 3px #bc7752;text-underline-offset:4px}
+.slot{width:100%;flex-direction:column;padding:6px;line-height:1.25;overflow-wrap:anywhere;border-style:dashed;min-height:54px}.slot small{font-size:13px}.slot.on{background:var(--sage);border-style:solid}.slot.me{background:var(--fill);color:var(--onfill);border-color:var(--fill)}.slot.me small{color:inherit}
+@media(min-width:860px){.week{grid-template-columns:repeat(7,1fr)}.day{grid-template-columns:1fr;align-content:start}}
+ol,ul{padding-left:22px;margin:0 0 12px}li{margin-bottom:10px;max-width:64ch}
+.big{font-size:clamp(28px,7vw,42px);font-weight:700;line-height:1.1;display:block;margin:4px 0}
+.hist{border-top:1px solid var(--line);padding:12px 0}.hist p{margin:0;overflow-wrap:anywhere}
+dialog{border:0;border-radius:14px;background:var(--bg);color:var(--ink);padding:24px;max-width:min(420px,calc(100vw - 32px))}dialog::backdrop{background:#0008}
+summary{min-height:44px;font-weight:600;cursor:pointer;padding:10px 0}
+</style></head><body>
+<header><div><h1>Titito and Lumi</h1><p id="trip">Cat sitting</p></div>
+<svg viewBox="0 0 300 150" aria-hidden="true"><ellipse cx="160" cy="154" rx="150" ry="22" fill="#1a463d"/><path d="M62 150C48 108 62 84 80 76L76 38 94 52Q104 48 114 52L132 38 128 76C150 88 158 116 150 150Z" fill="#f0b98a"/><path d="M128 76C150 88 158 116 150 150H122C134 122 134 96 118 80Z" fill="#d7935f"/><path d="M60 146C30 150 22 122 38 110" fill="none" stroke="#f0b98a" stroke-width="13" stroke-linecap="round"/><path d="M172 150C158 120 172 102 186 96L182 64 199 76Q208 72 217 76L234 64 230 96C250 106 258 128 252 150Z" fill="#f5efe2"/><path d="M230 96C250 106 258 128 252 150H226C236 130 234 110 221 99Z" fill="#d5cfbd"/><path d="M250 144C282 148 286 124 272 112" fill="none" stroke="#d5cfbd" stroke-width="12" stroke-linecap="round"/><g fill="none" stroke="#203d37" stroke-width="3" stroke-linecap="round"><path d="M88 65q5 5 10 0M110 65q5 5 10 0M101 73l3 3 3-3M192 87q5 5 10 0M214 87q5 5 10 0M205 94l3 3 3-3"/></g></svg></header>
+<main>
+<p class="note" id="status" role="status">Loading the shared calendar…</p>
+
+<form id="login" class="step" hidden style="max-width:420px"><h2>Hello, cat friend</h2><p>Enter the passcode Renée sent you to see the calendar and visits.</p>
+<label>Passcode<input id="pass" type="password" autocomplete="current-password" required></label><div class="row"><button class="main">Open</button></div><p id="lmsg" role="status" style="margin-top:12px"></p></form>
+
+<section id="v-today">
+<div class="pick"><button id="prev" aria-label="Previous visit">‹</button><div><h2 id="vt"></h2><span id="vs" class="soft"></span></div><button id="next" aria-label="Next visit">›</button></div>
+<div class="note bad" id="given" hidden></div>
+<form id="form" class="two"><div>
+<div class="step"><label class="tick"><input type="checkbox" id="measured">Measured glucose</label>
+<div class="row"><label>Reading, mmol/L<input id="glucose" inputmode="decimal" autocomplete="off" placeholder="e.g. 14.7"></label></div>
+<p class="soft" style="margin-top:8px">Measure before food and insulin. If he ate in the last two hours, say so in the comment.</p>
+<div id="advice" class="note" role="status" hidden></div></div>
+<div class="step"><label class="tick"><input type="checkbox" id="wet">Gave wet food</label><span class="soft" id="wetn"></span></div>
+<div class="step"><label class="tick"><input type="checkbox" id="insulin">Gave insulin, 2 units</label>
+<div class="row"><label>Time given<input type="time" id="itime"></label><button type="button" id="nowb">Now</button></div></div>
+</div><div>
+<div class="step"><b>How was he?</b><div class="seg"><label><input type="radio" name="mood" id="m-good" value="good">All good</label><label><input type="radio" name="mood" id="m-weird" value="weird">Seemed weird, monitoring</label></div>
+<label>Comment<textarea id="comment" rows="3" maxlength="1000" placeholder="Eating, energy, litter box, anything unusual"></textarea></label></div>
+<div class="step"><label>Your name<input id="by" maxlength="40" autocomplete="given-name"></label>
+<div class="row"><button class="main" id="save">Save visit</button><button type="button" id="copy">Copy update for Renée</button></div><p id="msg" role="status" style="margin-top:12px"></p></div>
+</div></form>
+<h3>Recent visits</h3><div id="hist"></div></section>
+
+<section id="v-calendar" hidden><h2>Who is coming when?</h2>
+<p>Titito needs insulin twice a day, about 12 hours apart, so every day needs a morning <b>and</b> an evening visit.</p>
+<div class="row" style="margin-bottom:16px"><label style="max-width:320px">Your name<input id="me" maxlength="40" autocomplete="given-name"></label></div>
+<p id="cov" class="note"></p><p class="soft">Tap an open visit to take it. Tap yours again to give it back.</p><div id="cal"></div></section>
+
+<section id="v-guide" hidden><h2>A quick reminder</h2><div class="two"><div>
+<h3>Before the shot</h3><ol><li>Measure Titito's glucose and write it down.</li><li>Put out the food. Give Lumi just a bit, or he gets greedy.</li><li>Check that Titito is eating and acting normally. If he won't eat, is vomiting or seems unwell, <b>call Renée or the vet before giving insulin</b>.</li></ol>
+<h3>The Lantus pen</h3><ol><li>Attach a new needle to the pen and take off the caps.</li><li>Remove the air: dial 2 units, point the needle up, press the button all the way and hold for 10 seconds. You should see a drop. If not, do it again.</li><li><b>Dial 2 units again.</b> This is Titito's dose.</li><li>Pinch Titito's loose skin, put the needle in and press all the way.</li><li>Count to 10–12 seconds, then take the needle out.</li><li>Remove the needle, put it in the sharps container and tick off the visit.</li></ol></div><div>
+<h3>Wet food</h3><ul><li>Only 2–3 days a week.</li><li>One pouch shared between both cats is fine.</li><li>Add S. Boulardii, so Titito doesn't get very stinky diarrhea. <span id="g-boul"></span></li></ul>
+<h3>If something goes wrong</h3><div class="note bad"><p><b>Never give a second dose.</b> Not even if the insulin went on his fur or you aren't sure it went in. Note it in the comment and wait for the next visit.</p></div>
+<ul><li><b>Missed or very late shot:</b> don't panic and don't double the next one. Message Renée before giving a late shot.</li><li><b>Can't get a reading:</b> <span id="g-noread"></span></li><li><b>Low reading:</b> below <span id="g-min"></span> mmol/L, don't give insulin until you've talked to Renée or the vet.</li></ul>
+<h3>House notes</h3><p id="g-notes" style="white-space:pre-wrap"></p></div></div>
+<details id="setbox" hidden><summary>Settings for Renée</summary><form id="set" class="two"><div>
+<label>First day<input type="date" id="s-start"></label><label>Last day<input type="date" id="s-end"></label><label>Morning shot time<input type="time" id="s-am"></label><label>Evening shot time<input type="time" id="s-pm"></label><label>Call me before insulin if below (mmol/L)<input id="s-min" inputmode="decimal"></label><label>My phone or WhatsApp<input id="s-phone" maxlength="60"></label></div><div>
+<label>If they can't get a reading<input id="s-noread" maxlength="300"></label><label>S. Boulardii amount<input id="s-boul" maxlength="200"></label><label>House notes: where the supplies, hypo kit, carrier and food are<textarea id="s-notes" rows="4" maxlength="2000"></textarea></label><div class="row"><button class="main">Save settings</button><button type="button" id="out">Sign out</button></div><p id="smsg" role="status"></p></div></form></details></section>
+
+<section id="v-emergency" hidden><h2>Emergency</h2><div class="two"><div>
+<div class="note bad"><b>Eläinsairaala Mevet, emergency line</b><a class="big" href="tel:0600556500">0600 556 500</a>Open 24 hours, every day of the year. Call before you go if you can. 2.30 €/min plus local charges.</div>
+<p><b>Hiomotie 4, 00380 Helsinki</b><br>Free parking at the hospital. The accessible entrance is on Takomotie.</p>
+<div class="row" style="margin-bottom:16px"><a class="btn main" href="https://www.google.com/maps/search/?api=1&query=El%C3%A4insairaala+Mevet+Hiomotie+4+Helsinki" target="_blank" rel="noopener">Open map</a><a class="btn" href="https://evidensia.fi/elainlaakariasema/elainsairaala-mevet/" target="_blank" rel="noopener">Vet website</a></div>
+<p>Not urgent: <a href="tel:0300484664">0300 484 664</a>, Monday to Friday 7.30–20.00 (0.59 €/min plus local charges), or mevet@evidensia.fi</p>
+<p><b>Renée:</b> <span id="g-phone"></span></p>
+<p>Tell them: "Titito is a diabetic cat on Lantus, 2 units twice a day." Then give the last insulin time and reading: <b id="last"></b></p></div><div>
+<h3 style="margin-top:0">Signs of low blood sugar</h3><p>Weakness, wobbly walking, unusual sleepiness or behaviour, trembling, or a seizure. A reading below 3.9 is an emergency too.</p>
+<ol><li><b>Give no insulin.</b></li><li><b>Awake and able to swallow:</b> feed high-carb food from the hypo kit, such as wet food in gravy with honey or syrup.</li><li><b>Barely responding or trembling:</b> rub honey or corn syrup on his gums with a cotton swab. Never put your fingers in his mouth or force food or liquid.</li><li><b>Call the vet and go,</b> even if he gets better. Sugar wears off and he can drop again.</li></ol>
+<h3>Also call the vet for</h3><p>Vomiting, not eating, extreme tiredness or dehydration. These can be serious in a diabetic cat even when the reading is high.</p></div></div></section>
+</main>
+<nav aria-label="Sections"><a href="#today">Visit</a><a href="#calendar">Calendar</a><a href="#guide">Guide</a><a href="#emergency">Emergency</a></nav>
+<dialog id="dlg"><p id="dq"></p><div class="row"><button id="dy" class="main">Clear it</button><button id="dn">Keep it</button></div></dialog>
+<script type="module">
+import * as B from "./backend.js";
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+let days=[],ids=[];
+function trip(){const a=cfg.start,b=cfg.end;days=[];if(a&&b&&a<=b)for(let d=dOf(a+'-x'),n=0;iso(d)<=b&&n<120;n++){days.push(new Date(d));d.setDate(d.getDate()+1)}ids=days.flatMap(d=>[iso(d)+'-am',iso(d)+'-pm']);
+ const o={day:'numeric',month:'long'};$('trip').textContent=days.length?'Cat sitting, '+fmt(days[0],o)+' to '+fmt(days.at(-1),o):'Cat sitting'}
+const dOf=id=>{const[y,m,d]=id.split('-');return new Date(+y,m-1,+d)},isAm=id=>id.endsWith('am');
+const fmt=(d,o)=>d.toLocaleDateString('en-GB',o),part=id=>isAm(id)?'morning':'evening',name=id=>fmt(dOf(id),{weekday:'short',day:'numeric',month:'short'})+', '+part(id);
+const DEF={start:'',end:'',am:'',pm:'',min:'11',phone:'',noread:'',boul:'',notes:''};
+let on=false,base='',shifts={},logs={},cfg={...DEF},dirty=false,cur,ready={shifts:false,logs:false},busy=false;
+const store={get(){try{return localStorage.getItem('sitter')||''}catch{return''}},set(v){try{localStorage.setItem('sitter',v)}catch{}}};
+const hm=()=>{const n=new Date();return p2(n.getHours())+':'+p2(n.getMinutes())};
+function auto(){const n=new Date();let h=n.getHours();if(h<5){n.setDate(n.getDate()-1);h=23}const id=iso(n)+(h<17?'-am':'-pm');return id<ids[0]?ids[0]:id>ids.at(-1)?ids.at(-1):id}
+const num=s=>{const t=String(s).trim().replace(',','.');return /^\d+(\.\d+)?$/.test(t)?+t:NaN};
+const F=['glucose','itime','comment'],C=['measured','wet','insulin'];
+const read=()=>{const o={mood:document.querySelector('[name=mood]:checked')?.value||''};F.forEach(i=>o[i]=$(i).value.trim());C.forEach(i=>o[i]=$(i).checked);return o};
+function fill(o={}){F.forEach(i=>$(i).value=o[i]||'');C.forEach(i=>$(i).checked=!!o[i]);for(const m of['good','weird'])$('m-'+m).checked=o.mood===m;advice()}
+function advice(){const v=$('glucose').value,n=num(v),a=$('advice'),m=num(cfg.min);let t='',c='note';
+ if(v.trim()){if(isNaN(n))t='Please enter just the number, for example 14.7.';
+ else if(n>50||n<1)t='That number looks unusual. Check that the meter shows mmol/L and measure again.';
+ else if(n<3.9){c+=' bad';t='Emergency: very low. Give no insulin. Follow the Emergency page and call 0600 556 500.'}
+ else if(n<m){c+=' bad';t='Stop: below '+cfg.min+'. Don\'t give insulin yet. Call Renée or the vet first, and watch him closely.'}
+ else if(n>25)t='High. Never give extra insulin. Tell Renée, and call the vet if he is vomiting, not eating or seems ill.';
+ else{c+=' ok';t='Not below Renée\'s limit. If he is eating and acting normally, follow the usual routine.'}}
+ a.hidden=!t;a.className=c;a.textContent=t}
+function week(id){const d=dOf(id),s=new Date(d);s.setDate(d.getDate()-(d.getDay()+6)%7);const a=iso(s);s.setDate(s.getDate()+6);const b=iso(s);return new Set(Object.keys(logs).filter(k=>logs[k].wet&&k.slice(0,10)>=a&&k.slice(0,10)<=b).map(k=>k.slice(0,10))).size}
+function visit(){if(!cur)return;$('vt').textContent=name(cur);const w=shifts[cur]?.who;$('vs').textContent='Shot at '+(cfg[isAm(cur)?'am':'pm']||'(time not set)')+' · '+(w?w+' is coming':'nobody signed up yet');
+ $('prev').disabled=cur===ids[0];$('next').disabled=cur===ids.at(-1);
+ const l=logs[cur],g=$('given');g.hidden=!l?.insulin;if(l?.insulin)g.textContent='Insulin already given at '+(l.itime||'an unknown time')+' by '+(l.by||'someone')+'. Do not give another dose for this visit.';
+ const n=week(cur);$('wetn').textContent='Wet food on '+n+(n===1?' day':' days')+' this week. Aim for 2–3.'}
+function go(id){cur=id;dirty=false;$('msg').textContent='';base=logs[id]?.at||'';fill(logs[id]);visit()}
+const sum=l=>[l.measured||l.glucose?'glucose '+(l.glucose?l.glucose+' mmol/L':'measured, no number'):'no glucose reading',l.insulin?'insulin at '+(l.itime||'unknown time'):'NO insulin',l.wet?'wet food':'no wet food',l.mood==='weird'?'seemed weird, monitoring':l.mood==='good'?'all good':''].filter(Boolean).join(', ');
+function hist(){const k=Object.keys(logs).filter(i=>ids.includes(i)).sort().reverse();
+ $('hist').innerHTML=k.slice(0,14).map(i=>`<div class="hist"><p><b>${esc(name(i))}</b>${logs[i].by?', '+esc(logs[i].by):''}</p><p>${esc(sum(logs[i]))}</p>${logs[i].comment?`<p class="soft">${esc(logs[i].comment)}</p>`:''}</div>`).join('')||'<p class="soft">Saved visits will show here.</p>';
+ const a=k.find(i=>logs[i].insulin),b=k.find(i=>logs[i].glucose);$('last').textContent=(a?'insulin '+name(a)+' at '+(logs[a].itime||'unknown time'):'no insulin logged yet')+'; '+(b?logs[b].glucose+' mmol/L, '+name(b):'no reading logged yet')}
+function cal(){const me=$('me').value.trim().toLowerCase(),t=iso(new Date());const f=document.activeElement?.dataset?.s;let h='',wk=[];
+ const cell=id=>{const w=shifts[id]?.who,l=logs[id];return`<button class="slot ${w?'on':''} ${w&&w.toLowerCase()===me?'me':''}" data-s="${id}" aria-label="${esc(name(id)+': '+(w||'open'))}"><small>${isAm(id)?'Morning':'Evening'}</small>${w?esc(w):'Open'}${l?`<small>${l.insulin?'Insulin ✓':'Visit logged'}</small>`:''}</button>`};
+ const flush=()=>{if(wk.length)h+=`<div class="week">${wk.join('')}</div>`;wk=[]};
+ days.forEach((d,i)=>{const col=(d.getDay()+6)%7;if(!col)flush();const s=iso(d);wk.push(`<div class="day ${s===t?'now':''}" ${i===0?`style="grid-column-start:var(--c,auto)" data-c="${col+1}"`:''}><b>${fmt(d,{weekday:'short'})}<small>${fmt(d,{day:'numeric',month:'short'})}</small></b>${cell(s+'-am')}${cell(s+'-pm')}</div>`)});flush();
+ $('cal').innerHTML=h;wide();if(f)document.querySelector(`[data-s="${f}"]`)?.focus();
+ const T=ids.length,n=ids.filter(i=>shifts[i]?.who).length;$('cov').textContent=n===T?'All '+T+' visits are covered.':n+' of '+T+' visits covered, '+(T-n)+' still open.';$('cov').className='note'+(n===T?' ok':'')}
+const mq=matchMedia('(min-width:860px)');function wide(){const e=document.querySelector('[data-c]');if(e)e.style.setProperty('--c',mq.matches?e.dataset.c:'auto')}mq.addEventListener('change',wide);
+function conf(){const blank='Not filled in yet. Ask Renée.';for(const[k,i]of[['noread','g-noread'],['phone','g-phone'],['notes','g-notes']])$(i).textContent=cfg[k]||blank;$('g-boul').textContent='Amount: '+(cfg.boul||'ask Renée')+'.';$('g-min').textContent=cfg.min;
+ if(!$('set').contains(document.activeElement))for(const k in DEF)$('s-'+k).value=cfg[k];visit();advice()}
+const say=(t,bad)=>{const s=$('status');s.hidden=!t;s.textContent=t;s.className='note'+(bad?' bad':'')};
+const fail=e=>e?.code==='changed'?'Not saved: someone else just changed this. Check what they entered, then try again.':e?.code==='permission-denied'?'Not saved: no permission. Sign out, then enter the passcode again.':'Not saved. Check your connection and try again.';
+function ask(q){$('dq').textContent=q;$('dlg').showModal();return new Promise(r=>{const end=v=>{$('dlg').close();r(v)};$('dy').onclick=()=>end(true);$('dn').onclick=()=>end(false);$('dlg').oncancel=()=>r(false)})}
+$('cal').onclick=async e=>{const b=e.target.closest('[data-s]');if(!b||busy)return;const id=b.dataset.s,me=$('me').value.trim(),w=shifts[id]?.who;
+ if(!on||!ready.shifts)return say('The shared calendar isn\'t connected, so this can\'t be saved yet.',1);
+ if(!me){$('me').focus();return say('Write your name first, then tap a visit.')}
+ busy=true;try{
+  if(w&&w.toLowerCase()!==me.toLowerCase()&&!await ask(w+' is down for '+name(id)+'. Clear it only if you two have agreed.'))return;
+  await B.setShift(id,w||'',w?'':me);say('')}catch(x){say(fail(x),1)}finally{busy=false}};
+for(const i of['me','by'])$(i).addEventListener('input',()=>{const v=$(i).value;store.set(v.trim());$(i==='me'?'by':'me').value=v;cal()});
+$('form').addEventListener('input',e=>{if(e.target.id==='by')return;dirty=true;if(e.target.id==='glucose'){$('measured').checked=!!e.target.value.trim();advice()}if(e.target.id==='insulin'&&e.target.checked&&!$('itime').value)$('itime').value=hm();$('msg').textContent=''});
+$('nowb').onclick=()=>{$('itime').value=hm();dirty=true};
+$('form').onsubmit=async e=>{e.preventDefault();if(busy)return;const o=read(),by=$('by').value.trim(),m=$('msg'),id=cur;
+ if(!by){m.textContent='Add your name before saving.';return $('by').focus()}
+ if(o.glucose&&isNaN(num(o.glucose))){m.textContent='The glucose reading should be just a number.';return $('glucose').focus()}
+ if(o.insulin&&!o.itime){m.textContent='Add the time the insulin was given.';return $('itime').focus()}
+ if(!on||!ready.logs){m.textContent='Not saved: the shared log isn\'t connected. Use "Copy update for Renée" and paste it into your chat instead.';return}
+ busy=true;m.textContent='Saving…';try{const at=new Date().toISOString();await B.saveLog(id,{...o,glucose:o.glucose.replace(',','.'),by,at},base);if(cur===id){dirty=false;base=at;m.textContent='Saved. Thank you!'}}catch(x){m.textContent=fail(x);if(x?.code==='changed'&&logs[id])m.textContent+=' Their entry: '+sum(logs[id])+'. Use the arrows to leave and come back to load it.'}finally{busy=false}};
+$('copy').onclick=async()=>{const o=read(),t=name(cur)+($('by').value.trim()?' ('+$('by').value.trim()+')':'')+': '+sum(o)+(o.comment?'. '+o.comment:'');try{await navigator.clipboard.writeText(t);$('msg').textContent='Copied. Paste it into your chat.'}catch{$('msg').textContent=t}};
+async function move(n){if(dirty&&!await ask('You have unsaved changes for this visit. Clear them?'))return;go(ids[ids.indexOf(cur)+n])}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('set').onsubmit=async e=>{e.preventDefault();const o={};for(const k in DEF)o[k]=$('s-'+k).value.trim();if(isNaN(num(o.min))||num(o.min)<3.9||!o.am||!o.pm)return $('smsg').textContent='Add both shot times and a limit of 3.9 or higher.';o.min=o.min.replace(',','.');if(!o.start||!o.end||o.start>o.end)return $('smsg').textContent='Check the first and last day.';if(!on)return $('smsg').textContent='Not saved: not connected.';try{await B.saveSettings(o);$('smsg').textContent='Settings saved.'}catch(x){$('smsg').textContent=fail(x)}};
+function route(top){const v=['today','calendar','guide','emergency'].includes(location.hash.slice(1))?location.hash.slice(1):'today';document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v||(['today','calendar'].includes(v)&&!(on&&ids.length)));$('login').hidden=on||!B.configured||!['today','calendar'].includes(v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(top!==0)scrollTo(0,0)}
+addEventListener('hashchange',route);
+let subs=[],tm;
+const late=()=>say('Can\'t reach the shared calendar right now. What you see may be out of date. Call the other sitter before giving insulin.',1);
+function seen(k,cache){if(cache){if(ready[k])late();return}ready[k]=true;if(ready.shifts&&ready.logs&&ready.cfg){clearTimeout(tm);say(ids.length?'':'Renée: open Guide, then Settings, and add the trip dates.')}}
+const stop=()=>{clearTimeout(tm);say('The shared calendar stopped. Reload the page to reconnect.',1)};
+function user(yes){subs.forEach(f=>f());subs=[];clearTimeout(tm);on=yes;ready={};shifts={};logs={};cfg={...DEF};cur=undefined;dirty=false;fill();trip();conf();hist();$('setbox').hidden=!yes;route();
+ if(!yes)return say('');
+ say('Loading the shared calendar…');tm=setTimeout(late,10000);
+ subs=[B.watchSettings((d,c)=>{cfg={...DEF,...d};trip();if(ids.length&&!ids.includes(cur))go(auto());conf();hist();cal();seen('cfg',c);route(0)},stop),
+ B.watchAll('shifts',(d,c)=>{shifts=d;cal();visit();seen('shifts',c)},stop),
+ B.watchAll('logs',(d,c)=>{logs=d;if(cur&&!dirty&&!$('form').contains(document.activeElement)){base=logs[cur]?.at||'';fill(logs[cur])}visit();hist();cal();seen('logs',c)},stop)]}
+$('login').onsubmit=async e=>{e.preventDefault();$('lmsg').textContent='Checking…';try{await B.signIn($('pass').value);$('pass').value='';$('lmsg').textContent=''}catch(x){$('lmsg').textContent=/credential|password|user-not/.test(x?.code)?'That passcode didn\'t work.':/too-many/.test(x?.code)?'Too many tries. Wait a few minutes.':'Couldn\'t connect. Try again.'}};
+$('out').onclick=()=>B.signOut();
+$('me').value=$('by').value=store.get();conf();hist();route();
+if(!B.configured)say('Setup isn\'t finished: add the Firebase values to config.js. The guide and emergency pages work already.');
+else B.connect(user).catch(()=>say('Couldn\'t connect to the shared calendar. The guide and emergency pages still work.',1));
+}
+</script></body></html>
