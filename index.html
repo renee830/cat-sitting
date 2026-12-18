@@ -41,15 +41,16 @@ nav a:hover{background:var(--muted);color:var(--foreground)}nav a[aria-current]{
 .tick{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}.tick input{width:28px;height:28px;margin:0;flex:none}input[type=checkbox],input[type=radio]{accent-color:var(--accent-fill)}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:8px}.row>label{flex:1 1 130px}#nowb{min-height:48px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 20px}.seg label{border:1px solid var(--input);border-radius:var(--radius-md);background:var(--card);padding:12px;display:flex;gap:8px;align-items:center;font-size:15px;line-height:1.3;cursor:pointer}.seg input{width:20px;height:20px;margin:0;flex:none}.seg label:has(:checked){background:var(--accent);border-color:var(--ring)}
-@media(max-width:359px){.seg{grid-template-columns:1fr}}
+@media(max-width:359px){.seg{grid-template-columns:1fr}.week{padding:12px}.day{gap:6px}.slot{padding:8px 4px}.tag{padding:3px 6px;white-space:nowrap}.day{grid-template-columns:80px 1fr 1fr}.wet{font-size:13px;gap:0 5px}}
 #gval{white-space:nowrap;flex:none}
 summary{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";width:8px;height:8px;margin:0 4px 0 auto;flex:none;border:solid var(--muted-foreground);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform var(--fast)}details[open]>summary::after{transform:rotate(225deg)}
 #gstep{padding-block:12px}#gstep .row{align-items:center}#gstep .num{flex:0 0 auto;display:flex;align-items:center;gap:8px;font-weight:400}#gstep .num input{width:88px;margin:0}#gstep p{margin:8px 0}#advice{margin:8px 0}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;max-width:400px;margin-bottom:12px;background:var(--muted);border-radius:var(--radius-full)}.tabs button{border:0;color:var(--muted-foreground)}.tabs [aria-pressed=true],.tabs [aria-pressed=true]:hover:not(:disabled){background:light-dark(var(--card),#2c2c2e);color:var(--foreground);box-shadow:var(--shadow-sm)}
-.week{display:grid;gap:8px;margin-bottom:16px;padding:16px}.day{display:grid;grid-template-columns:60px 1fr 1fr;gap:8px;align-items:stretch}.day>b{font-weight:500;line-height:1.3;align-self:center}.day>b small{display:block}.day.now>b,.day.now>b small{color:var(--accent-foreground)}
+.week{display:grid;gap:8px;margin-bottom:16px;padding:16px}.day{display:grid;grid-template-columns:88px 1fr 1fr;gap:8px;align-items:stretch}.dcol{align-self:center}.dcol>b{display:block;font-weight:500;line-height:1.3}.dcol>b small{display:block}.day.now .dcol>b,.day.now .dcol>b small{color:var(--accent-foreground)}
 .slot{width:100%;flex-direction:column;gap:2px;padding:8px 6px;line-height:1.3;overflow-wrap:anywhere;border-radius:var(--radius-md);min-height:56px;background:var(--card);border-style:dashed}.slot:hover:not(:disabled){background:var(--card);border-color:var(--ring)}.slot small{font-size:13px;line-height:1.3}.slot.on,.slot.on:hover:not(:disabled){background:color-mix(in oklab,var(--foreground) 10%,var(--card));border-style:solid;border-color:transparent}.slot.on small{color:inherit}.slot.me,.slot.me:hover:not(:disabled){background:var(--accent);border-color:var(--ring);color:var(--accent-foreground)}
+.wet{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;min-height:44px;font-size:14px;line-height:1.2;cursor:pointer}.wet input{width:20px;height:20px;margin:0;flex:none}.wet small{flex-basis:100%;padding-left:26px;font-size:13px}.wet:has(:checked){color:var(--success)}.wet:has(:checked) small{color:var(--muted-foreground)}
 .tag{margin-top:4px;padding:3px 8px;border-radius:var(--radius-sm);background:var(--success);color:var(--success-foreground);font-size:13px;line-height:1.3;font-weight:500}.tag.no{background:color-mix(in oklab,var(--warning) 12%,var(--card));color:var(--foreground);border:1px solid color-mix(in oklab,var(--warning) 28%,transparent)}
-@media(min-width:860px){.week{grid-template-columns:repeat(7,1fr)}.day{grid-template-columns:1fr;align-content:start}.day>b{align-self:start}}
+@media(min-width:860px){.week{grid-template-columns:repeat(7,1fr)}.day{grid-template-columns:1fr;align-content:start}.dcol{align-self:start;margin-bottom:4px}}
 ol,ul{padding-left:22px;margin:0 0 12px}li{margin-bottom:8px;max-width:60ch}
 .steps{list-style:none;padding:0;counter-reset:s}.steps>li{counter-increment:s;position:relative;padding-left:48px;margin-bottom:24px}.steps>li::before{content:counter(s);position:absolute;left:0;top:-3px;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--accent-foreground);font-size:15px;font-weight:600}.steps p{margin:4px 0 8px}.steps ul{margin:0}
 .big{font-size:clamp(35px,28.69px + 1.619vw,52px);font-weight:500;line-height:1.06;letter-spacing:-.03em;display:block;margin:8px 0}
@@ -60,7 +61,8 @@ footer{width:calc(100% - 32px);max-width:1232px;margin:16px auto;border-radius:v
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important}button:active:not(:disabled),.btn:active{transform:none}}
 </style></head><body>
 <h1 class="sr">Titito and Lumi cat sitting</h1>
-<nav aria-label="Sections"><a href="#today">Visit</a><a href="#calendar">Calendar</a><a href="#guide">Guide</a><a href="#emergency">Emergency</a></nav>
+<!-- The Visit page (#today) is hidden. To show it again, put back <a href="#today">Visit</a> here and add 'today' to PAGES. -->
+<nav aria-label="Sections"><a href="#calendar">Calendar</a><a href="#guide">Guide</a><a href="#emergency">Emergency</a></nav>
 <main>
 <p class="note" id="status" role="status">Loading the shared calendar…</p>
 
@@ -89,6 +91,7 @@ footer{width:calc(100% - 32px);max-width:1232px;margin:16px auto;border-radius:v
 
 <section id="v-calendar" hidden><h2>Who is coming when? <span class="tone">Mornings and evenings.</span></h2>
 <p>Titito needs insulin twice a day, about 12 hours apart, so every day needs a morning <b>and</b> an evening visit.</p>
+<p class="soft">Gave wet food? Tick it on that day, so nobody gives it twice. Only 2–3 days a week.</p>
 <div class="row" style="margin-bottom:16px"><label style="max-width:320px">Your name<input id="me" maxlength="40" autocomplete="given-name"></label></div>
 <p id="cov" class="note"></p><div class="tabs" role="group" aria-label="What tapping a visit does"><button type="button" id="m-come" aria-pressed="true">I can come</button><button type="button" id="m-cant" aria-pressed="false">I can't come</button></div>
 <p class="soft" id="hint" role="status"></p><div id="cal"></div></section>
@@ -100,8 +103,8 @@ footer{width:calc(100% - 32px);max-width:1232px;margin:16px auto;border-radius:v
 <li><b>Put out the food/treat</b><p>Give Lumi just a bit of the liquid snack and a bit less than half of wet food, or he gets greedy.</p></li>
 <li><b>Check on Titito</b><p>Is he eating and acting normally? If he won't eat, is vomiting or seems unwell, <b>call Renée or the vet before giving insulin</b>.</p></li>
 <li><b>Give the shot</b><p>Pinch Titito's loose skin, put the needle in and press all the way. Count to 10–12 seconds, then take the needle out.</p></li>
-<li><b>Finish up</b><p>Remove the needle, put it in the sharps container and tick off the visit.</p></li></ol></div><div>
-<h3>Wet food</h3><ul><li>Only 2–3 days a week.</li><li>One pouch shared between both cats is fine.</li><li>Add S. Boulardii, so Titito doesn't get very stinky diarrhea. <span id="g-boul"></span></li></ul>
+<li><b>Finish up</b><p>Remove the needle, put it in the sharps container.</p></li></ol></div><div>
+<h3>Wet food</h3><ul><li>Only 2–3 days a week. Tick it in the calendar when you give it.</li><li>One pouch shared between both cats is fine.</li><li>Add S. Boulardii, so Titito doesn't get very stinky diarrhea. <span id="g-boul"></span></li></ul>
 <h3>If something goes wrong</h3><div class="note bad"><p><b>Never give a second dose.</b> Not even if the insulin went on his fur or you aren't sure it went in. Note it in the comment and wait for the next visit.</p></div>
 <ul><li><b>Missed or very late shot:</b> don't panic and don't double the next one. Message Renée before giving a late shot.</li><li><b>Can't get a reading:</b> <span id="g-noread"></span></li><li><b>Low reading:</b> below <span id="g-min"></span> mmol/L, don't give insulin until you've talked to Renée or the vet.</li></ul>
 <h3>House notes</h3><p id="g-notes" style="white-space:pre-wrap"></p></div></div>
@@ -114,7 +117,7 @@ footer{width:calc(100% - 32px);max-width:1232px;margin:16px auto;border-radius:v
 <p><b>Hiomotie 4, 00380 Helsinki</b><br>Free parking at the hospital. The accessible entrance is on Takomotie.</p>
 <div class="row" style="margin-bottom:16px"><a class="btn main" href="https://www.google.com/maps/search/?api=1&query=El%C3%A4insairaala+Mevet+Hiomotie+4+Helsinki" target="_blank" rel="noopener">Open map</a><a class="btn" href="https://evidensia.fi/elainlaakariasema/elainsairaala-mevet/" target="_blank" rel="noopener">Vet website</a></div>
 <p>Not urgent: <a href="tel:0300484664">0300 484 664</a>, Monday to Friday 7.30–20.00 (0.59 €/min plus local charges), or mevet@evidensia.fi</p>
-<p>Tell them: "Titito is a diabetic cat on Lantus, 2 units twice a day." Then give the last insulin time and reading: <b id="last"></b></p></div><div>
+<p>Tell them: "Titito is a diabetic cat on Lantus, 2 units twice a day." Then tell them when he had his last shot.<b id="last" hidden></b></p></div><div>
 <h3 style="margin-top:0">Signs of low blood sugar</h3><p>Weakness, wobbly walking, unusual sleepiness or behaviour, trembling, or a seizure. A reading below 3.9 is an emergency too.</p>
 <ol><li><b>Give no insulin.</b></li><li><b>Awake and able to swallow:</b> feed high-carb food from the hypo kit, such as wet food in gravy with honey or syrup.</li><li><b>Barely responding or trembling:</b> rub honey or corn syrup on his gums with a cotton swab. Never put your fingers in his mouth or force food or liquid.</li><li><b>Call the vet and go,</b> even if he gets better. Sugar wears off and he can drop again.</li></ol>
 <h3>Also call the vet for</h3><p>Vomiting, not eating, extreme tiredness or dehydration. These can be serious in a diabetic cat even when the reading is high.</p></div></div></section>
@@ -161,11 +164,12 @@ const sum=l=>[l.measured||l.glucose?'glucose '+(l.glucose?l.glucose+' mmol/L':'m
 function hist(){const k=Object.keys(logs).filter(i=>ids.includes(i)).sort().reverse();
  $('hist').innerHTML=k.slice(0,14).map(i=>`<div class="hist"><p><b>${esc(name(i))}</b>${logs[i].by?', '+esc(logs[i].by):''}</p><p>${esc(sum(logs[i]))}</p>${logs[i].comment?`<p class="soft">${esc(logs[i].comment)}</p>`:''}</div>`).join('')||'<p class="soft">Saved visits will show here.</p>';
  const a=k.find(i=>logs[i].insulin),b=k.find(i=>logs[i].glucose);$('last').textContent=(a?'insulin '+name(a)+' at '+(logs[a].itime||'unknown time'):'no insulin logged yet')+'; '+(b?logs[b].glucose+' mmol/L, '+name(b):'no reading logged yet')}
-function cal(){const me=$('me').value.trim().toLowerCase(),t=iso(new Date());const f=document.activeElement?.dataset?.s;let h='',wk=[];
- const cell=id=>{const w=shifts[id]?.who,l=logs[id],no=cants(id);return`<button class="slot ${w?'on':''} ${w&&w.toLowerCase()===me?'me':''}" data-s="${id}" aria-label="${esc(name(id)+': '+(w||'open')+(l?l.insulin?', insulin given':', visit logged':'')+(no.length?', '+noText(no):''))}"><small>${isAm(id)?'Morning':'Evening'}</small>${w?esc(w):'Open'}${l?l.insulin?'<span class="tag">✓ Insulin</span>':'<small>Visit logged</small>':''}${no.length?`<span class="tag no">${esc(noText(no))}</span>`:''}</button>`};
+const wet=s=>{const l=logs[s];return`<label class="wet"><input type="checkbox" data-w="${s}" ${l?.wet?'checked':''}>Wet food${l?.wet&&l.by?` <small>${esc(l.by)}</small>`:''}</label>`};
+function cal(){const me=$('me').value.trim().toLowerCase(),t=iso(new Date());const f=document.activeElement?.dataset?.s,fw=document.activeElement?.dataset?.w;let h='',wk=[];
+ const cell=id=>{const w=shifts[id]?.who,l=PAGES.includes('today')&&logs[id],no=cants(id);return`<button class="slot ${w?'on':''} ${w&&w.toLowerCase()===me?'me':''}" data-s="${id}" aria-label="${esc(name(id)+': '+(w||'open')+(l?l.insulin?', insulin given':', visit logged':'')+(no.length?', '+noText(no):''))}"><small>${isAm(id)?'Morning':'Evening'}</small>${w?esc(w):'Open'}${l?l.insulin?'<span class="tag">✓ Insulin</span>':'<small>Visit logged</small>':''}${no.length?`<span class="tag no">${esc(noText(no))}</span>`:''}</button>`};
  const flush=()=>{if(wk.length)h+=`<div class="week">${wk.join('')}</div>`;wk=[]};
- days.forEach((d,i)=>{const col=(d.getDay()+6)%7;if(!col)flush();const s=iso(d);wk.push(`<div class="day ${s===t?'now':''}" ${i===0?`style="grid-column-start:var(--c,auto)" data-c="${col+1}"`:''}><b>${fmt(d,{weekday:'short'})}<small>${fmt(d,{day:'numeric',month:'short'})}</small></b>${cell(s+'-am')}${cell(s+'-pm')}</div>`)});flush();
- $('cal').innerHTML=h;wide();if(f)document.querySelector(`[data-s="${f}"]`)?.focus();
+ days.forEach((d,i)=>{const col=(d.getDay()+6)%7;if(!col)flush();const s=iso(d);wk.push(`<div class="day ${s===t?'now':''}" ${i===0?`style="grid-column-start:var(--c,auto)" data-c="${col+1}"`:''}><div class="dcol"><b>${fmt(d,{weekday:'short'})}<small>${fmt(d,{day:'numeric',month:'short'})}</small></b>${wet(s)}</div>${cell(s+'-am')}${cell(s+'-pm')}</div>`)});flush();
+ $('cal').innerHTML=h;wide();if(f)document.querySelector(`[data-s="${f}"]`)?.focus();if(fw)document.querySelector(`[data-w="${fw}"]`)?.focus();
  const T=ids.length,n=ids.filter(i=>shifts[i]?.who).length;$('cov').textContent=n===T?'All '+T+' visits are covered.':n+' of '+T+' visits covered, '+(T-n)+' still open.';$('cov').className='note'+(n===T?' ok':'')}
 const mq=matchMedia('(min-width:860px)');function wide(){const e=document.querySelector('[data-c]');if(e)e.style.setProperty('--c',mq.matches?e.dataset.c:'auto')}mq.addEventListener('change',wide);
 function conf(){const blank='Not filled in yet. Ask Renée.';for(const[k,i]of[['noread','g-noread'],['notes','g-notes']])$(i).textContent=cfg[k]||blank;$('g-boul').textContent='Amount: '+(cfg.boul||'ask Renée')+'.';$('g-min').textContent=$('v-min').textContent=cfg.min;
@@ -179,6 +183,10 @@ function hideUndo(){clearTimeout(ut);$('undo').hidden=true;undoFn=null}
 $('ubtn').onclick=async()=>{const f=undoFn;if(!f||busy)return;hideUndo();busy=true;try{await f();say('')}catch(x){say(fail(x),1)}finally{busy=false}};
 function mode(v){cant=v;$('m-come').setAttribute('aria-pressed',!v);$('m-cant').setAttribute('aria-pressed',v);$('hint').textContent=v?"Tap a visit you definitely can't do. Changed your mind? Tap it again to remove it.":'Tap an open visit to take it. Changed your mind? Tap it again to give it back.'}
 $('m-come').onclick=()=>mode(false);$('m-cant').onclick=()=>mode(true);mode(false);
+$('cal').onchange=async e=>{const c=e.target.closest('[data-w]');if(!c)return;const s=c.dataset.w,me=$('me').value.trim(),v=c.checked;c.checked=!v;
+ if(!on||!ready.logs)return say('The shared calendar isn\'t connected, so this can\'t be saved yet.',1);
+ if(!me){$('me').focus();return say('Write your name first, then tick the wet food.')}
+ if(busy)return;busy=true;try{await B.saveLog(s,{wet:v,by:me,at:new Date().toISOString()},logs[s]?.at||'');say('')}catch(x){say(fail(x),1)}finally{busy=false}};
 $('cal').onclick=async e=>{const b=e.target.closest('[data-s]');if(!b||busy)return;const id=b.dataset.s,me=$('me').value.trim(),w=shifts[id]?.who;
  if(!on||!ready.shifts)return say('The shared calendar isn\'t connected, so this can\'t be saved yet.',1);
  if(!me){$('me').focus();return say('Write your name first, then tap a visit.')}
@@ -203,7 +211,8 @@ $('copy').onclick=async()=>{const o=read(),t=name(cur)+($('by').value.trim()?' (
 async function move(n){if(dirty&&!await ask('You have unsaved changes for this visit. Clear them?'))return;go(ids[ids.indexOf(cur)+n])}
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('set').onsubmit=async e=>{e.preventDefault();const o={};for(const k in DEF)o[k]=$('s-'+k).value.trim();if(isNaN(num(o.min))||num(o.min)<3.9||!o.am||!o.pm)return $('smsg').textContent='Add both shot times and a limit of 3.9 or higher.';o.min=o.min.replace(',','.');if(!o.start||!o.end||o.start>o.end)return $('smsg').textContent='Check the first and last day.';if(!on)return $('smsg').textContent='Not saved: not connected.';try{await B.saveSettings(o);$('smsg').textContent='Settings saved.'}catch(x){$('smsg').textContent=fail(x)}};
-function route(top){const v=['today','calendar','guide','emergency'].includes(location.hash.slice(1))?location.hash.slice(1):'today';document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v||(['today','calendar'].includes(v)&&!(on&&ids.length)));$('login').hidden=on||!B.configured||!['today','calendar'].includes(v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(top!==0)scrollTo(0,0)}
+const PAGES=['calendar','guide','emergency'];
+function route(top){const v=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):PAGES[0];document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v||(['today','calendar'].includes(v)&&!(on&&ids.length)));$('login').hidden=on||!B.configured||!['today','calendar'].includes(v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(top!==0)scrollTo(0,0)}
 addEventListener('hashchange',()=>{hideUndo();route()});
 const dark=()=>document.documentElement.dataset.theme==='dark',label=()=>$('theme').textContent=dark()?'Light theme':'Dark theme';label();
 $('theme').onclick=()=>{const t=dark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('theme',t)}catch{}label()};
